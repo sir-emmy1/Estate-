@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estate Management Landing Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: url('https://images.unsplash.com/photo-1501183638710-841dd1904471') no-repeat center/cover;
+      min-height: 100vh;
+      color: white;
+    }
+
+    .overlay {
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    header nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    header nav a:hover {
+      color: #ffcc66;
+    }
+
+    .hero {
+      position: relative;
+      margin-top: 80px;
+      text-align: center;
+      padding: 20px;
+      z-index: 2;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h2 {
+      font-size: 45px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      background: #ffcc66;
+      color: black;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e6b357;
+    }
+
+    .houses-section {
+      margin-top: 60px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .house-card {
+      background: white;
+      color: black;
+      border-radius: 10px;
+      overflow: hidden;
+      animation: popIn 1s ease forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .house-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .house-card .info {
+      padding: 15px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 15px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.5);
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <header>
+    <h1>PrimeEstate</h1>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#houses">Listings</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Find Your Dream Home</h2>
+    <p>Discover luxury apartments, smart homes, and modern estates curated just for you.</p>
+    <button onclick="scrollToHouses()">View Houses</button>
+  </section>
+
+  <section class="houses-section" id="houses">
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae" /><div class="info"><h3>Urban Duplex</h3><p>$180,000 · 3 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1501183638710-841dd1904471" /><div class="info"><h3>Luxury Villa</h3><p>$420,000 · 5 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1560185008-5bf9f93f66f0" /><div class="info"><h3>Smart Apartment</h3><p>$130,000 · 2 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c" /><div class="info"><h3>Glass Mansion</h3><p>$1.1M · 6 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914" /><div class="info"><h3>Elegant Condo</h3><p>$220,000 · 3 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" /><div class="info"><h3>Penthouse Suite</h3><p>$520,000 · 4 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" /><div class="info"><h3>Country Home</h3><p>$300,000 · 4 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1599427303058-f04cbcf4756d" /><div class="info"><h3>Smart House</h3><p>$250,000 · 3 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154" /><div class="info"><h3>Mini Estate</h3><p>$170,000 · 3 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1560185009-ac5c7c1a65c3" /><div class="info"><h3>Classic Bungalow</h3><p>$140,000 · 2 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6" /><div class="info"><h3>Family Duplex</h3><p>$260,000 · 4 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750" /><div class="info"><h3>Modern Estate</h3><p>$350,000 · 5 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1527030280862-64139fba04ca" /><div class="info"><h3>Brick Mansion</h3><p>$800,000 · 6 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858" /><div class="info"><h3>Modern Townhouse</h3><p>$290,000 · 3 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1502005097973-6a7082348e28" /><div class="info"><h3>Urban Loft</h3><p>$210,000 · 2 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae" /><div class="info"><h3>City Apartment</h3><p>$160,000 · 2 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511" /><div class="info"><h3>Suburban Home</h3><p>$240,000 · 3 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1494526585095-c41746248156" /><div class="info"><h3>Wide Estate</h3><p>$600,000 · 5 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1501183638710-841dd1904471" /><div class="info"><h3>Presidential Villa</h3><p>$1.4M · 7 Bedrooms</p></div></div>
+    <div class="house-card"><img src="https://images.unsplash.com/photo-1502005097973-6a7082348e28" /><div class="info"><h3>Studio Apartment</h3><p>$120,000 · 1 Bedroom</p></div></div>
+  </section>
+
+  <footer>
+    © 2025 PrimeEstate · All Rights Reserved
+  </footer>
+
+  <section id="contact" style="padding:40px; background:white; color:black; text-align:center;">
+    <h2>Contact Us</h2>
+    <p><strong>WhatsApp:</strong> <a href="https://wa.me/2348000000000" target="_blank">Chat on WhatsApp</a></p>
+    <p><strong>SMS:</strong> <a href="sms:2348000000000">Send SMS</a></p>
+  </section>
+
+  <script>
+    function scrollToHouses() {
+      document.getElementById("houses").scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/2348000000000" target="_blank" class="whatsapp-float">💬</a>
+
+  <!-- Dark Mode Toggle -->
+  <button class="dark-toggle" onclick="toggleDarkMode()">🌙</button>
+
+  <!-- Contact Form -->
+  <section id="contact-form" style="padding:40px; text-align:center; background:#f7f7f7; color:#000;">
+    <h2>Send Us a Message</h2>
+    <form style="max-width:400px; margin:20px auto; text-align:left;">
+      <label>Name</label>
+      <input type="text" style="width:100%; padding:10px; margin:10px 0;">
+      <label>Email</label>
+      <input type="email" style="width:100%; padding:10px; margin:10px 0;">
+      <label>Message</label>
+      <textarea style="width:100%; padding:10px; margin:10px 0; height:120px;"></textarea>
+      <button type="submit" style="padding:10px 20px; background:#ffcc66; border:none; cursor:pointer;">Send</button>
+    </form>
+  </section>
+
+  <style>
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25d366;
+      color: white;
+      padding: 15px;
+      border-radius: 50%;
+      font-size: 24px;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+
+    .dark-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #000;
+      color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 18px;
+      border:none;
+      cursor:pointer;
+      z-index:10;
+    }
+
+    body.dark-mode {
+      background:#111 !important;
+      color:white !important;
+    }
+
+    body.dark-mode .house-card {
+      background:#222 !important;
+      color:white !important;
+    }
+  </style>
+
+  <script>
+    function toggleDarkMode(){
+      document.body.classList.toggle('dark-mode');
+    }
+  </script>
+<!-- CONTACT BUTTONS START -->
+<div class="contact-buttons" style="text-align:center; margin:40px 0; display:flex; gap:15px; justify-content:center; flex-wrap:wrap;">
+    <button onclick="openWhatsApp()">Chat on WhatsApp</button>
+    <button onclick="openSMS()">Send SMS</button>
+    <button onclick="openEmail()">Send Email</button>
+    <button onclick="openCall()">Call Now</button>
+</div>
+
+<script>
+function openWhatsApp() {
+    const phone = "2347054377829";
+    const message = "Hello, I'm interested in your estate listing!";
+    window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+
+function openSMS() {
+    const phone = "2347054377829";
+    const message = "Hello, I'm interested in your estate listing!";
+    window.location.href = `sms:${phone}?body=${encodeURIComponent(message)}`;
+}
+
+function openEmail() {
+    const email = "karla.smith114@gmail.com";
+    const subject = "Property Inquiry";
+    const body = "Hello, I'm interested in your estate listing.";
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function openCall() {
+    const phone = "2347054377829";
+    window.location.href = `tel:${phone}`;
+}
+</script>
+<!-- CONTACT BUTTONS END -->
+</body>
+</html>
